@@ -75,6 +75,7 @@ class User extends Authenticatable
 
         static::updated(function (User $user) {
             if ($user->wasChanged('password')) {
+                $user->tokens()->delete(); // a stolen API token must not survive a password change
                 SecurityLog::write('user.password_changed', ['user_id' => $user->id]);
             }
 
