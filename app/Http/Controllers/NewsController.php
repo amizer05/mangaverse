@@ -35,7 +35,7 @@ class NewsController extends Controller
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'], // Max 5MB
-            'image_url' => ['nullable', 'string', 'url', 'max:500'],
+            'image_url' => ['nullable', 'string', 'url:https', 'max:500'],
             'content' => ['required', 'string'],
             'published_at' => ['nullable', 'date'],
         ]);
@@ -100,7 +100,7 @@ class NewsController extends Controller
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
-            'image_url' => ['nullable', 'string', 'url', 'max:500'],
+            'image_url' => ['nullable', 'string', 'url:https', 'max:500'],
             'content' => ['required', 'string'],
             'published_at' => ['nullable', 'date'],
         ]);

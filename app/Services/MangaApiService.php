@@ -98,22 +98,15 @@ class MangaApiService
      */
     public function downloadCoverImage(string $imageUrl, string $slug): ?string
     {
-        // Download image using file_get_contents - simpler approach
-        $imageContent = @file_get_contents($imageUrl);
-        
-        if ($imageContent === false) {
+        // The URL comes from the external Jikan API: download it through the
+        // single safe downloader (T2/T3), extension taken from the content.
+        try {
+            return app(SafeImageDownloader::class)->storePublic($imageUrl, 'manga-covers', Str::slug($slug));
+        } catch (\App\Exceptions\UnsafeImageException $e) {
+            \Log::warning('Manga cover URL refused', ['slug' => $slug, 'reason' => $e->getMessage()]);
+
             return null;
         }
-
-        // Get extension from URL
-        $extension = $this->getImageExtension($imageUrl);
-        $filename = "{$slug}.{$extension}";
-        $path = "manga-covers/{$filename}";
-
-        // Save to storage
-        Storage::disk('public')->put($path, $imageContent);
-
-        return $path;
     }
 
     /**
@@ -228,16 +221,6 @@ class MangaApiService
             return date('Y-m-d', strtotime($apiData['published']['from']));
         }
         return null;
-    }
-
-    /**
-     * Get image extension from URL.
-     */
-    private function getImageExtension(string $url): string
-    {
-        $path = parse_url($url, PHP_URL_PATH);
-        $extension = pathinfo($path, PATHINFO_EXTENSION);
-        return in_array($extension, ['jpg', 'jpeg', 'png', 'webp']) ? $extension : 'jpg';
     }
 
     /**
