@@ -94,7 +94,7 @@ php artisan migrate:fresh --seed
 
 Dit zal:
 - Alle database tabellen aanmaken
-- De default admin user aanmaken
+- Het admin account aanmaken met `ADMIN_EMAIL` en `ADMIN_PASSWORD` uit `.env`
 - Sample data genereren (manga, news, FAQ, etc.)
 
 ### Stap 6: Link storage
@@ -266,6 +266,16 @@ mangaverse/
 - ✅ Password hashing (bcrypt)
 - ✅ Input validation (Form Requests)
 - ✅ Authorization (Middleware & Policies)
+- ✅ Geen standaard adminwachtwoord: de seeder stopt als de waarden in `.env` leeg zijn
+- ✅ Veilige image downloads: alleen HTTPS, toegelaten hosts en echte JPG/PNG/WebP
+- ✅ Rate limiting op API login, registratie en contactformulier
+- ✅ API tokens vervallen na 7 dagen en na een wachtwoordwijziging
+- ✅ Email en verjaardag alleen zichtbaar voor de eigenaar en admins
+- ✅ Niet-gepubliceerd nieuws en chapters geven 404
+- ✅ Emailverificatie verplicht voor het dashboard
+- ✅ Security headers (CSP, X-Frame-Options, ...)
+- ✅ Aparte security log, 90 dagen bewaard
+- ✅ Automatische dependency audit via GitHub Actions
 
 ### Database
 
@@ -347,6 +357,9 @@ API endpoints zijn beschikbaar op `/api/*` met Sanctum authenticatie.
 ```bash
 # Run tests
 php artisan test
+
+# Run alleen de security tests
+php artisan test tests/Feature/Security
 ```
 
 ## 📦 Dependencies
@@ -371,11 +384,14 @@ php artisan test
 - `config/mail.php` - Mail configuratie
 - `config/sanctum.php` - API authenticatie
 - `config/services.php` - External services (social links)
+- `config/admin.php` - Admin account (waarden uit `.env`)
+- `config/images.php` - Toegelaten image hosts en limieten
 
 ### Storage
 
 - `storage/app/public/` - Publieke bestanden (images, covers)
 - `storage/logs/` - Application logs
+- `storage/logs/security-<datum>.log` - Security log
 
 ## 📄 Licentie
 
