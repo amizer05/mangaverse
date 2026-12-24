@@ -128,8 +128,9 @@ class ChapterController extends Controller
     /**
      * Display the specified chapter.
      */
-    public function show(Manga $manga, Chapter $chapter): View
+    public function show(Chapter $chapter): View
     {
+        $manga = $chapter->manga; // shallow route: /admin/chapters/{chapter}
         $chapter->load('pages');
         return view('admin.chapters.show', compact('manga', 'chapter'));
     }
@@ -137,8 +138,9 @@ class ChapterController extends Controller
     /**
      * Show the form for editing the specified chapter.
      */
-    public function edit(Manga $manga, Chapter $chapter): View
+    public function edit(Chapter $chapter): View
     {
+        $manga = $chapter->manga;
         $chapter->load('pages');
         return view('admin.chapters.edit', compact('manga', 'chapter'));
     }
@@ -146,8 +148,10 @@ class ChapterController extends Controller
     /**
      * Update the specified chapter.
      */
-    public function update(Request $request, Manga $manga, Chapter $chapter): RedirectResponse
+    public function update(Request $request, Chapter $chapter): RedirectResponse
     {
+        $manga = $chapter->manga;
+
         $request->validate([
             'chapter_number' => ['required', 'integer', 'min:1'],
             'title' => ['nullable', 'string', 'max:255'],
@@ -201,8 +205,10 @@ class ChapterController extends Controller
     /**
      * Remove the specified chapter.
      */
-    public function destroy(Manga $manga, Chapter $chapter): RedirectResponse
+    public function destroy(Chapter $chapter): RedirectResponse
     {
+        $manga = $chapter->manga;
+
         // Delete all page images
         foreach ($chapter->pages as $page) {
             if (Storage::disk('public')->exists($page->image_path)) {
@@ -219,7 +225,7 @@ class ChapterController extends Controller
     /**
      * Delete a specific page from a chapter.
      */
-    public function deletePage(Manga $manga, Chapter $chapter, ChapterPage $page): RedirectResponse
+    public function deletePage(Chapter $chapter, ChapterPage $page): RedirectResponse
     {
         if ($page->chapter_id !== $chapter->id) {
             abort(404);
