@@ -51,7 +51,8 @@ Route::prefix('v1')->group(function () {
     Route::get('/users/{username}', [ApiUserController::class, 'show']);
     
     // Contact Form
-    Route::post('/contact', [ApiContactController::class, 'store']);
+    Route::post('/contact', [ApiContactController::class, 'store'])
+        ->middleware('throttle:3,60,api-contact'); // same limit as the web form
     
     // Newsletter
     Route::post('/newsletter/subscribe', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'store']);

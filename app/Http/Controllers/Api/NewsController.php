@@ -20,7 +20,7 @@ class NewsController extends Controller
 
         $news = $query->withCount('comments')
             ->latest('published_at')
-            ->paginate($request->get('per_page', 15));
+            ->paginate(min(max($request->integer('per_page', 15), 1), 100));
 
         return NewsResource::collection($news);
     }
