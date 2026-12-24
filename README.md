@@ -118,11 +118,7 @@ De applicatie is nu beschikbaar op `http://localhost:8000`
 
 ## 👤 Admin Credentials
 
-Na het runnen van de seeders, kun je inloggen met:
-
-- **Username:** `admin`
-- **Email:** `admin@ehb.be`
-- **Password:** `Password!321`
+The admin account is configured through environment variables. Never commit real credentials.
 
 ## 📁 Project Structuur
 
