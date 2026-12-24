@@ -7,12 +7,17 @@ ZAP_PATHS    space-separated API paths to add, because the spider only finds lin
 ZAP_EXCLUDE  space-separated URL patterns to skip, such as logout
 """
 import os
+import re
+from urllib.parse import urlsplit
 
 
 def zap_started(zap, target):
     cookie, token = os.environ["ZAP_COOKIE"], os.environ["ZAP_TOKEN"]
+    # Send the login only to the scanned site. Without this filter it goes to every host that ZAP contacts.
+    site = urlsplit(target)
+    only_target = f"^{re.escape(f'{site.scheme}://{site.netloc}')}([/?].*)?$"
     for name, value in (("Cookie", cookie), ("Authorization", f"Bearer {token}")):
-        zap.replacer.add_rule(name, True, "REQ_HEADER", False, name, value)
+        zap.replacer.add_rule(name, True, "REQ_HEADER", False, name, value, url=only_target)
     # The DOM XSS rule starts several browsers and crashed ZAP on a laptop with little free memory.
     print("DOM XSS off:", zap.ascan.set_scanner_alert_threshold("40026", "OFF", "Default Policy"))
     for pattern in os.environ["ZAP_EXCLUDE"].split():
