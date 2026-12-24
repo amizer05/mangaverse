@@ -300,7 +300,13 @@
                                     'Accept': 'application/json'
                                 }
                             })
-                            .then(response => response.json())
+                            .then(response => {
+                                if (response.status === 403) { // email not verified yet
+                                    window.location = "{{ route('verification.notice') }}";
+                                    return {};
+                                }
+                                return response.json();
+                            })
                             .then(data => {
                                 if (data.success) {
                                     // Update button appearance

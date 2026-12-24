@@ -1,0 +1,20 @@
+Active attack types, logged in as admin
+time limit     292 requests  PathTraversal
+time limit     278 requests  RemoteFileInclude
+completed       11 requests  SourceCodeDisclosureWebInf
+time limit     349 requests  ShellShock
+completed        3 requests  HeartBleedActive
+completed      190 requests  SourceCodeDisclosureCve20121823
+time limit     314 requests  RemoteCodeExecutionCve20121823
+time limit     289 requests  ExternalRedirect
+time limit     239 requests  ServerSideInclude
+time limit     264 requests  CrossSiteScripting
+completed      500 requests  PersistentXssPrime
+completed      405 requests  PersistentXssSpider
+completed       23 requests  PersistentXss
+time limit     296 requests  SqlInjection
+time limit     277 requests  SqlInjectionMySqlTiming
+time limit     276 requests  SqlInjectionHypersonicTiming
+time limit     277 requests  SqlInjectionOracleTiming
+time limit     277 requests  SqlInjectionPostgreSqlTiming
+time limit      71 requests  SqlInjectionMsSqlTiming

@@ -1,7 +1,9 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Security;
 
+use App\Models\Manga;
+use App\Models\News;
 use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -170,6 +172,26 @@ class SecurityTest extends TestCase
         $user = User::factory()->unverified()->create();
 
         $this->actingAs($user)->get('/dashboard')->assertRedirect('/verify-email');
+    }
+
+    public function test_t14_comments_and_favorites_need_a_verified_email(): void
+    {
+        $news = News::factory()->create(['published_at' => now()->subDay()]);
+        $manga = Manga::factory()->create();
+        $unverified = User::factory()->unverified()->create();
+
+        $this->actingAs($unverified)->post("/news/{$news->id}/comments", ['content' => 'hi'])->assertRedirect('/verify-email');
+        $this->actingAs($unverified)->post("/mangas/{$manga->slug}/favorite")->assertRedirect('/verify-email');
+        $this->actingAs($unverified, 'sanctum');
+        $this->postJson("/api/v1/news/{$news->id}/comments", ['content' => 'hi'])->assertForbidden();
+        $this->postJson("/api/v1/mangas/{$manga->slug}/favorite")->assertForbidden();
+        $this->getJson('/api/v1/user')->assertOk(); // the account itself stays usable, e.g. to correct the address
+        $this->assertDatabaseCount('news_comments', 0);
+        $this->assertDatabaseCount('favorites', 0);
+
+        $this->actingAs(User::factory()->create(), 'sanctum');
+        $this->postJson("/api/v1/news/{$news->id}/comments", ['content' => 'hi'])->assertCreated();
+        $this->postJson("/api/v1/mangas/{$manga->slug}/favorite")->assertSuccessful();
     }
 
     public function test_t14_api_registration_sends_a_verification_mail(): void
