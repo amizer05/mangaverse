@@ -45,6 +45,13 @@ class SafeImageDownloader
     }
 
     /**
+     * curl error number of the last fetch (0 = no error). Used by the DNS
+     * pinning test: CURLE_COULDNT_RESOLVE_HOST (6) would mean that curl did
+     * its own DNS lookup instead of using the checked IP.
+     */
+    public ?int $lastCurlErrno = null;
+
+    /**
      * Download an image and store it on the public disk.
      *
      * @return string the stored path, e.g. "news-images/<uuid>.png"
@@ -210,6 +217,7 @@ class SafeImageDownloader
 
         $ok = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $this->lastCurlErrno = curl_errno($ch);
 
         if ($tooLarge) {
             throw new UnsafeImageException('The image is larger than the allowed maximum size.');
