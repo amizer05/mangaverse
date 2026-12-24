@@ -120,7 +120,7 @@ Route::get('/news', [NewsController::class, 'indexPublic'])->name('news.public.i
 Route::get('/news/{news}', [NewsController::class, 'showPublic'])->name('news.public.show');
 
 // News Comments
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/news/{news}/comments', [\App\Http\Controllers\NewsCommentController::class, 'store'])->name('news.comments.store');
     Route::delete('/news/comments/{comment}', [\App\Http\Controllers\NewsCommentController::class, 'destroy'])->name('news.comments.destroy');
     

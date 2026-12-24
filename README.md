@@ -272,7 +272,7 @@ mangaverse/
 - ✅ API tokens vervallen na 7 dagen en na een wachtwoordwijziging
 - ✅ Email en verjaardag alleen zichtbaar voor de eigenaar en admins
 - ✅ Niet-gepubliceerd nieuws en chapters geven 404
-- ✅ Emailverificatie verplicht voor het dashboard
+- ✅ Emailverificatie verplicht voor het dashboard, reacties en favorieten
 - ✅ Security headers (CSP, X-Frame-Options, ...)
 - ✅ Aparte security log, 90 dagen bewaard
 - ✅ Automatische dependency audit via GitHub Actions

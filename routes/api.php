@@ -63,16 +63,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/user', [ApiUserController::class, 'me']);
         Route::put('/user', [ApiUserController::class, 'update']);
         Route::put('/user/password', [ApiUserController::class, 'updatePassword']);
-        Route::get('/user/favorites', [ApiUserController::class, 'favorites']);
         
-        // User Favorites
-        Route::get('/user/favorites', [ApiUserController::class, 'favorites']);
-        Route::post('/mangas/{manga}/favorite', [ApiMangaController::class, 'favorite']);
-        Route::delete('/mangas/{manga}/favorite', [ApiMangaController::class, 'unfavorite']);
-        
-        // News Comments
-        Route::post('/news/{news}/comments', [ApiNewsController::class, 'storeComment']);
-        Route::delete('/news/comments/{comment}', [ApiNewsController::class, 'deleteComment']);
+        // Favorites and comments need a verified email, same as on the website
+        Route::middleware('verified')->group(function () {
+            Route::get('/user/favorites', [ApiUserController::class, 'favorites']);
+            Route::post('/mangas/{manga}/favorite', [ApiMangaController::class, 'favorite']);
+            Route::delete('/mangas/{manga}/favorite', [ApiMangaController::class, 'unfavorite']);
+            Route::post('/news/{news}/comments', [ApiNewsController::class, 'storeComment']);
+            Route::delete('/news/comments/{comment}', [ApiNewsController::class, 'deleteComment']);
+        });
         
         // FAQ Requests
         Route::post('/faq/requests', [\App\Http\Controllers\FaqRequestController::class, 'store']);
