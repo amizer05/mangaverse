@@ -21,7 +21,7 @@ class MangaResource extends JsonResource
             'description' => $this->description,
             'genre' => $this->genre,
             'cover_image' => $this->cover_image ? asset('storage/' . $this->cover_image) : null,
-            'release_date' => $this->release_date?->format('Y-m-d'),
+            'release_date' => $this->release_date ? \Carbon\Carbon::parse($this->release_date)->format('Y-m-d') : null,
             'chapters_count' => $this->whenCounted('chapters', $this->chapters()->where('is_published', true)->count()),
             'created_at' => $this->created_at->format('Y-m-d H:i:s'),
             'updated_at' => $this->updated_at->format('Y-m-d H:i:s'),
