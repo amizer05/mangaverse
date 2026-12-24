@@ -1,0 +1,30 @@
+Active attack types, logged in as user
+time limit     829 requests  PathTraversal
+completed     1010 requests  RemoteFileInclude
+completed       11 requests  SourceCodeDisclosureWebInf
+completed      202 requests  ShellShock
+completed        3 requests  HeartBleedActive
+completed       97 requests  SourceCodeDisclosureCve20121823
+time limit     355 requests  RemoteCodeExecutionCve20121823
+completed      909 requests  ExternalRedirect
+completed      404 requests  ServerSideInclude
+completed      541 requests  CrossSiteScripting
+completed      101 requests  PersistentXssPrime
+completed      218 requests  PersistentXssSpider
+completed      120 requests  PersistentXss
+time limit    1016 requests  SqlInjection
+completed     1010 requests  SqlInjectionMySqlTiming
+completed     1010 requests  SqlInjectionHypersonicTiming
+completed      505 requests  SqlInjectionOracleTiming
+completed      505 requests  SqlInjectionPostgreSqlTiming
+time limit     998 requests  SqlInjectionMsSqlTiming
+time limit       0 requests  Log4Shell
+completed      435 requests  Spring4Shell
+completed        1 requests  React2Shell
+completed      808 requests  CodeInjection
+time limit     987 requests  CommandInjection
+completed      303 requests  XpathInjection
+completed        0 requests  Xxe
+completed        0 requests  PaddingOracle
+completed       13 requests  CloudMetadata
+time limit     603 requests  Ssti

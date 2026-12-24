@@ -1,0 +1,9 @@
+Check of the ZAP alert 'SQL Injection' on GET /api/v1/news, parameter per_page
+value | HTTP | bytes | md5 of the answer
+15 | 200 | 7507 | e9fa30c7ec01b061926a9249633c6592
+15 AND 1=1 --  | 200 | 7507 | e9fa30c7ec01b061926a9249633c6592
+15 AND 1=2 --  | 200 | 7507 | e9fa30c7ec01b061926a9249633c6592
+15 OR 1=1 --  | 200 | 7507 | e9fa30c7ec01b061926a9249633c6592
+15' AND '1'='2 | 200 | 7507 | e9fa30c7ec01b061926a9249633c6592
+
+SQL for every value: ... order by "published_at" desc limit 15 offset 0

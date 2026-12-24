@@ -1,0 +1,1431 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Thu, 24 Dec 2026 15:42:40",
+	"created": "2026-12-24T15:42:40.253949161Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "1"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "223"
+		},
+		{
+			"level": "Low",
+			"reason": "Exceeded High",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "78"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "66"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "16"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "17"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.image/jpeg",
+			"description": "Percentage of endpoints with content type image/jpeg",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.image/svg+xml",
+			"description": "Percentage of endpoints with content type image/svg+xml",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "86"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "92"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "83"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8000",
+			"@host": "host.docker.internal",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "143",
+							"uri": "http://host.docker.internal:8000/contact",
+							"nodeName": "http:\/\/host.docker.internal:8000\/contact ()(_token,email,message,name,subject,website)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "149"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-10",
+					"alert": "CSP: script-src unsafe-eval",
+					"name": "CSP: script-src unsafe-eval",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-eval."
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-eval."
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-eval."
+						},
+						{
+							"id": "47",
+							"uri": "http://host.docker.internal:8000/sitemap.xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-eval."
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>script-src includes unsafe-eval.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-5",
+					"alert": "CSP: script-src unsafe-inline",
+					"name": "CSP: script-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "49",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "53",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-inline."
+						},
+						{
+							"id": "45",
+							"uri": "http://host.docker.internal:8000/sitemap.xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "script-src includes unsafe-inline."
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>script-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-6",
+					"alert": "CSP: style-src unsafe-inline",
+					"name": "CSP: style-src unsafe-inline",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "50",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "55",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:8000/sitemap.xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; img-src 'self' data: blob: https://ui-avatars.com https://cdn.myanimelist.net https://uploads.mangadex.org https://media.kitsu.app https://media.kitsu.io; font-src 'self' data: https://fonts.bunny.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+							"otherinfo": "style-src includes unsafe-inline."
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90003",
+					"alertRef": "90003",
+					"alert": "Sub Resource Integrity Attribute Missing",
+					"name": "Sub Resource Integrity Attribute Missing",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
+					"instances":[ 
+						{
+							"id": "64",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap\" rel=\"stylesheet\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap\" rel=\"stylesheet\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap\" rel=\"stylesheet\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap\" rel=\"stylesheet\" />",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap\" rel=\"stylesheet\" />",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Provide a valid integrity attribute to the tag.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</p>",
+					"cweid": "345",
+					"wascid": "15",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10044",
+					"alertRef": "10044-1",
+					"alert": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"name": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The server has responded with a redirect that seems to provide a large response. This may indicate that although the server sent a redirect it also responded with body content (which may include sensitive details, PII, etc.).</p>",
+					"instances":[ 
+						{
+							"id": "137",
+							"uri": "http://host.docker.internal:8000/faq/requests",
+							"nodeName": "http:\/\/host.docker.internal:8000\/faq\/requests ()(_token,email,name,question)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 36 [http://host.docker.internal:8000/faq].\nPredicted response size: 336.\nResponse Body Length: 390."
+						},
+						{
+							"id": "150",
+							"uri": "http://host.docker.internal:8000/forgot-password",
+							"nodeName": "http:\/\/host.docker.internal:8000\/forgot-password ()(_token,email)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 48 [http://host.docker.internal:8000/forgot-password].\nPredicted response size: 348.\nResponse Body Length: 438."
+						},
+						{
+							"id": "144",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login ()(_token,email,password,remember)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 38 [http://host.docker.internal:8000/login].\nPredicted response size: 338.\nResponse Body Length: 398."
+						},
+						{
+							"id": "138",
+							"uri": "http://host.docker.internal:8000/newsletter-subscribe",
+							"nodeName": "http:\/\/host.docker.internal:8000\/newsletter-subscribe ()(_token,email)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 37 [http://host.docker.internal:8000/news].\nPredicted response size: 337.\nResponse Body Length: 394."
+						},
+						{
+							"id": "142",
+							"uri": "http://host.docker.internal:8000/register",
+							"nodeName": "http:\/\/host.docker.internal:8000\/register ()(_token,about_me,birthday,email,name,password,password_confirmation,username)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 41 [http://host.docker.internal:8000/register].\nPredicted response size: 341.\nResponse Body Length: 410."
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that no sensitive information is leaked via redirect responses. Redirect responses should have almost no content.</p>",
+					"otherinfo": "<p>Location header URI length: 36 [http://host.docker.internal:8000/faq].</p><p>Predicted response size: 336.</p><p>Response Body Length: 390.</p>",
+					"reference": "",
+					"cweid": "201",
+					"wascid": "13",
+					"sourceid": "147"
+				},
+				{
+					"pluginid": "10010",
+					"alertRef": "10010",
+					"alert": "Cookie No HttpOnly Flag",
+					"name": "Cookie No HttpOnly Flag",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "52",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the HttpOnly flag is set for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://community.owasp.org/HttpOnly</p>",
+					"cweid": "1004",
+					"wascid": "13",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-2",
+					"alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
+					"instances":[ 
+						{
+							"id": "69",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "68",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:8000/robots.txt",
+							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10023",
+					"alertRef": "10023",
+					"alert": "Information Disclosure - Debug Error Messages",
+					"name": "Information Disclosure - Debug Error Messages",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The response appeared to contain common error messages returned by platforms such as ASP.NET, and Web-servers such as IIS and Apache. You can configure the list of common debug messages.</p>",
+					"instances":[ 
+						{
+							"id": "146",
+							"uri": "http://host.docker.internal:8000/contact",
+							"nodeName": "http:\/\/host.docker.internal:8000\/contact ()(_token,email,message,name,subject,website)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Disable debugging messages before pushing to production.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "1295",
+					"wascid": "13",
+					"sourceid": "149"
+				},
+				{
+					"pluginid": "10063",
+					"alertRef": "10063-1",
+					"alert": "Permissions Policy Header Not Set",
+					"name": "Permissions Policy Header Not Set",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
+					"instances":[ 
+						{
+							"id": "141",
+							"uri": "http://host.docker.internal:8000/build/assets/app-WES6pD5K.js",
+							"nodeName": "http:\/\/host.docker.internal:8000\/build\/assets\/app-WES6pD5K.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "126"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1798126391",
+							"otherinfo": "1798126391, which evaluates to: 2026-12-24 15:33:11."
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1798126392",
+							"otherinfo": "1798126392, which evaluates to: 2026-12-24 15:33:12."
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1798126393",
+							"otherinfo": "1798126393, which evaluates to: 2026-12-24 15:33:13."
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1798126400",
+							"otherinfo": "1798126400, which evaluates to: 2026-12-24 15:33:20."
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1798126401",
+							"otherinfo": "1798126401, which evaluates to: 2026-12-24 15:33:21."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1798126391, which evaluates to: 2026-12-24 15:33:11.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "125",
+							"uri": "http://host.docker.internal:8000/build/assets/app-PCvIEAyL.css",
+							"nodeName": "http:\/\/host.docker.internal:8000\/build\/assets\/app-PCvIEAyL.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "124",
+							"uri": "http://host.docker.internal:8000/images/default-manga-cover.svg",
+							"nodeName": "http:\/\/host.docker.internal:8000\/images\/default-manga-cover.svg",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "42",
+							"uri": "http://host.docker.internal:8000/robots.txt",
+							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "127",
+							"uri": "http://host.docker.internal:8000/storage/manga-covers/naruto.jpg?v=1798126392",
+							"nodeName": "http:\/\/host.docker.internal:8000\/storage\/manga-covers\/naruto.jpg (v)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "126",
+							"uri": "http://host.docker.internal:8000/storage/manga-covers/one-punch-man.jpg?v=1798126400",
+							"nodeName": "http:\/\/host.docker.internal:8000\/storage\/manga-covers\/one-punch-man.jpg (v)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "123"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "145",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login ()(_token,email,password,remember)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password\nreferer=http://host.docker.internal:8000/login\ncsrfToken=_token"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password</p><p>referer=http://host.docker.internal:8000/login</p><p>csrfToken=_token</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "157"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "119",
+							"uri": "http://host.docker.internal:8000/contact",
+							"nodeName": "http:\/\/host.docker.internal:8000\/contact",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "eypot field (hidden from users, visible to b",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"<!-- Honeypot field (hidden from users, visible to bots) -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "108",
+							"uri": "http://host.docker.internal:8000/faq",
+							"nodeName": "http:\/\/host.docker.internal:8000\/faq",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Initialize from URL query if present",
+							"otherinfo": "The following pattern was used: \\bQUERY\\b and was detected in likely comment: \"// Initialize from URL query if present\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "122",
+							"uri": "http://host.docker.internal:8000/mangas/attack-on-titan",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/attack-on-titan",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "100",
+							"uri": "http://host.docker.internal:8000/mangas/bleach",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/bleach",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "121",
+							"uri": "http://host.docker.internal:8000/mangas/demon-slayer",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/demon-slayer",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "101",
+							"uri": "http://host.docker.internal:8000/mangas/dragon-ball-z",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/dragon-ball-z",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "134",
+							"uri": "http://host.docker.internal:8000/mangas/jujutsu-kaisen",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/jujutsu-kaisen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "106",
+							"uri": "http://host.docker.internal:8000/mangas/my-hero-academia",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/my-hero-academia",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "110",
+							"uri": "http://host.docker.internal:8000/mangas/naruto",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/naruto",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "90",
+							"uri": "http://host.docker.internal:8000/mangas/one-piece",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/one-piece",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "93",
+							"uri": "http://host.docker.internal:8000/mangas/one-punch-man",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/one-punch-man",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "133",
+							"uri": "http://host.docker.internal:8000/mangas/spy-x-family",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/spy-x-family",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Remove active class from all tabs",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Remove active class from all tabs\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "105",
+							"uri": "http://host.docker.internal:8000/register",
+							"nodeName": "http:\/\/host.docker.internal:8000\/register",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- Username (optional) -->",
+							"otherinfo": "The following pattern was used: \\bUSERNAME\\b and was detected in likely comment: \"<!-- Username (optional) -->\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "13",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bFROM\\b and was detected in likely comment: \"<!-- Honeypot field (hidden from users, visible to bots) -->\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "59"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "62",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"\"\n                                                              class=\"text-slate-400 hover:text-indigo-400 text-sm transition-colors duration-200\">\n                                Discord\n                            </a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"\"\n                                                              class=\"text-slate-400 hover:text-indigo-400 text-sm transition-colors duration-200\">\n                                Discord\n                            </a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"\"\n                                                              class=\"text-slate-400 hover:text-indigo-400 text-sm transition-colors duration-200\">\n                                Discord\n                            </a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "91",
+							"uri": "http://host.docker.internal:8000/mangas/one-piece",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/one-piece",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"\"\n                                                              class=\"text-slate-400 hover:text-indigo-400 text-sm transition-colors duration-200\">\n                                Discord\n                            </a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "58",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"\"\n                                                              class=\"text-slate-400 hover:text-indigo-400 text-sm transition-colors duration-200\">\n                                Discord\n                            </a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "private",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "private",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "private",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "private",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://host.docker.internal:8000/sitemap.xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "private",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "66",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "82",
+							"uri": "http://host.docker.internal:8000/login",
+							"nodeName": "http:\/\/host.docker.internal:8000\/login",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "65",
+							"uri": "http://host.docker.internal:8000/mangas",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "113",
+							"uri": "http://host.docker.internal:8000/mangas/bleach",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/bleach",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "95",
+							"uri": "http://host.docker.internal:8000/mangas/one-piece",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/one-piece",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "98",
+							"uri": "http://host.docker.internal:8000/mangas/one-punch-man",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas\/one-punch-man",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:8000/news",
+							"nodeName": "http:\/\/host.docker.internal:8000\/news",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "116",
+							"uri": "http://host.docker.internal:8000/register",
+							"nodeName": "http:\/\/host.docker.internal:8000\/register",
+							"method": "GET",
+							"param": "laravel-session",
+							"attack": "",
+							"evidence": "laravel-session",
+							"otherinfo": "cookie:laravel-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "70",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "XSRF-TOKEN",
+							"otherinfo": "cookie:XSRF-TOKEN"
+						}
+					],
+					"count": "10",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:laravel-session</p><p>cookie:XSRF-TOKEN</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "43",
+							"uri": "http://host.docker.internal:8000/robots.txt",
+							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "42"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "136",
+							"uri": "http://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas (genre,q,sort)",
+							"method": "GET",
+							"param": "genre",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ngenre=action\n\nThe user-controlled value was:\naction"
+						},
+						{
+							"id": "135",
+							"uri": "http://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas (genre,q,sort)",
+							"method": "GET",
+							"param": "q",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nq=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "139",
+							"uri": "http://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas (genre,q,sort)",
+							"method": "GET",
+							"param": "sort",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsort=title\n\nThe user-controlled value was:\ntitle"
+						},
+						{
+							"id": "123",
+							"uri": "http://host.docker.internal:8000/mangas?sort=popular",
+							"nodeName": "http:\/\/host.docker.internal:8000\/mangas (sort)",
+							"method": "GET",
+							"param": "sort",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://host.docker.internal:8000/mangas?sort=popular\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsort=popular\n\nThe user-controlled value was:\npopular"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://host.docker.internal:8000/mangas?genre=action&q=ZAP&sort=title</p><p></p><p>appears to include user input in:</p><p>a(n) [option] tag [value] attribute</p><p></p><p>The user input found was:</p><p>genre=action</p><p></p><p>The user-controlled value was:</p><p>action</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "138"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
