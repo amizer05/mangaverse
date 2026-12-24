@@ -20,7 +20,7 @@ Likelihood and impact are each scored Low, Medium or High. The matrix gives the 
 | Medium | Low | Medium | High |
 | Low | Low | Low | Medium |
 
-- **Likelihood** asks what an attacker needs: no account (High), an account or some luck (Medium), or admin rights (Low).
+- **Likelihood** asks how easily an attack works: directly, for anyone who can visit or register (High), only with extra effort or another condition, such as a guessable password or a stolen token (Medium), or only with admin rights (Low).
 - **Impact** asks what is lost: account takeover or server control (High), personal data or availability (Medium), or minor information (Low).
 
 After each fix the threat was scored again. The remaining risk is a judgement based on the tests below.
