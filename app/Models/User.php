@@ -88,6 +88,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Email and birthday are only for the user and for admins.
+     */
+    public function showsPrivateDataTo(?User $viewer): bool
+    {
+        return $viewer !== null && ($viewer->is($this) || $viewer->isAdmin());
+    }
+
+    /**
      * Check if the user is an admin.
      */
     public function isAdmin(): bool
