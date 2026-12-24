@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnsafeImageException;
 use App\Models\News;
+use App\Services\SafeImageDownloader;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
@@ -28,7 +30,7 @@ class NewsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, SafeImageDownloader $images)
     {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -60,17 +62,12 @@ class NewsController extends Controller
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('news-images', 'public');
         } elseif ($request->filled('image_url')) {
-            // Download image from URL - simple way
-            $imageContent = @file_get_contents($request->image_url);
-            if ($imageContent !== false) {
-                $extension = pathinfo(parse_url($request->image_url, PHP_URL_PATH), PATHINFO_EXTENSION);
-                if (empty($extension)) {
-                    $extension = 'jpg'; // default
-                }
-                $filename = 'news-' . time() . '-' . uniqid() . '.' . $extension;
-                $path = 'news-images/' . $filename;
-                \Storage::disk('public')->put($path, $imageContent);
-                $data['image'] = $path;
+            // Download through the single safe downloader (T2/T3): the
+            // extension comes from the image content, never from the URL.
+            try {
+                $data['image'] = $images->storePublic($request->image_url, 'news-images');
+            } catch (UnsafeImageException $e) {
+                return back()->withErrors(['image_url' => $e->getMessage()])->withInput();
             }
         }
 
@@ -98,7 +95,7 @@ class NewsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, News $news)
+    public function update(Request $request, News $news, SafeImageDownloader $images)
     {
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -137,27 +134,22 @@ class NewsController extends Controller
             }
             $data['image'] = $request->file('image')->store('news-images', 'public');
         } elseif ($request->filled('image_url')) {
-            // Download from URL
-            $imageContent = @file_get_contents($request->image_url);
-            if ($imageContent !== false) {
-                $extension = pathinfo(parse_url($request->image_url, PHP_URL_PATH), PATHINFO_EXTENSION);
-                if (empty($extension)) {
-                    $extension = 'jpg';
-                }
-                $filename = 'news-' . time() . '-' . uniqid() . '.' . $extension;
-                $path = 'news-images/' . $filename;
-                \Storage::disk('public')->put($path, $imageContent);
-                
-                // Delete old image
-                if ($news->image) {
-                    $oldPath = storage_path('app/public/' . $news->image);
-                    if (file_exists($oldPath)) {
-                        unlink($oldPath);
-                    }
-                }
-                
-                $data['image'] = $path;
+            // Download through the single safe downloader (T2/T3)
+            try {
+                $path = $images->storePublic($request->image_url, 'news-images');
+            } catch (UnsafeImageException $e) {
+                return back()->withErrors(['image_url' => $e->getMessage()])->withInput();
             }
+
+            // Delete old image only after the new one was stored
+            if ($news->image) {
+                $oldPath = storage_path('app/public/' . $news->image);
+                if (file_exists($oldPath)) {
+                    unlink($oldPath);
+                }
+            }
+
+            $data['image'] = $path;
         }
 
         $news->update($data);
