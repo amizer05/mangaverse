@@ -17,7 +17,7 @@ MangaVerse is een full-featured manga reading platform met:
 
 ### Vereisten
 
-- PHP >= 8.2
+- PHP >= 8.4
 - Composer
 - Node.js & NPM
 - MySQL/PostgreSQL/SQLite database
@@ -118,11 +118,7 @@ De applicatie is nu beschikbaar op `http://localhost:8000`
 
 ## 👤 Admin Credentials
 
-Na het runnen van de seeders, kun je inloggen met:
-
-- **Username:** `admin`
-- **Email:** `admin@ehb.be`
-- **Password:** `Password!321`
+The admin account is configured through environment variables. Never commit real credentials.
 
 ## 📁 Project Structuur
 
