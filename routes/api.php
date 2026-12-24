@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\Route;
 // Public API Routes
 Route::prefix('v1')->group(function () {
     // Authentication
-    Route::post('/register', [AuthController::class, 'register']);
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1,api-register');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:api-login');
     
     // Public Manga
     Route::get('/mangas', [ApiMangaController::class, 'index']);
