@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Services\SecurityLog;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
@@ -59,6 +60,39 @@ class User extends Authenticatable
             'preferences' => 'array',
             'notifications' => 'array',
         ];
+    }
+
+    /**
+     * Every way of changing a user passes here: website, API and admin panel.
+     */
+    protected static function booted(): void
+    {
+        static::created(function (User $user) {
+            if ($user->is_admin) {
+                SecurityLog::write('user.admin_created', ['user_id' => $user->id]);
+            }
+        });
+
+        static::updated(function (User $user) {
+            if ($user->wasChanged('password')) {
+                $user->tokens()->delete(); // a stolen API token must not survive a password change
+                SecurityLog::write('user.password_changed', ['user_id' => $user->id]);
+            }
+
+            if ($user->wasChanged('is_admin')) {
+                SecurityLog::write('user.role_changed', ['user_id' => $user->id, 'is_admin' => $user->is_admin]);
+            }
+        });
+
+        static::deleted(fn (User $user) => SecurityLog::write('user.deleted', ['user_id' => $user->id]));
+    }
+
+    /**
+     * Email and birthday are only for the user and for admins.
+     */
+    public function showsPrivateDataTo(?User $viewer): bool
+    {
+        return $viewer !== null && ($viewer->is($this) || $viewer->isAdmin());
     }
 
     /**

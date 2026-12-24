@@ -45,7 +45,13 @@ class UserController extends Controller
             'about_me' => ['sometimes', 'nullable', 'string'],
         ]);
 
-        $user->update($validated);
+        $user->fill($validated);
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
 
         return new UserResource($user->fresh());
     }

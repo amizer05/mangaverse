@@ -1,0 +1,5 @@
+T5 - does an API token survive a password change?
+GET /api/v1/user with token, before change : HTTP 200
+PUT /api/v1/user/password                  : HTTP 200
+GET /api/v1/user with the SAME token       : HTTP 401
+config sanctum.expiration (minutes)        : 10080
