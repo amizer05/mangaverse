@@ -48,6 +48,7 @@ class SecurityHeadersTest extends TestCase
             ->mapWithKeys(fn ($d) => [strtok(trim($d), ' ') => trim($d)]);
 
         $this->assertSame("default-src 'self'", $directives['default-src']);
+        $this->assertStringNotContainsString('https:', $directives['script-src']); // no scripts from other sites
         $this->assertSame("frame-ancestors 'none'", $directives['frame-ancestors']);
         $this->assertSame("object-src 'none'", $directives['object-src']);
         $this->assertSame("base-uri 'self'", $directives['base-uri']);

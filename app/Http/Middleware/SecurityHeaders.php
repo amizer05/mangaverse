@@ -16,7 +16,6 @@ use Symfony\Component\HttpFoundation\Response;
  *   Removing it needs a refactor of the views (nonces, no inline handlers).
  * - 'unsafe-eval' (scripts): Alpine.js (standard build) compiles its
  *   x-data / @click expressions with the Function constructor.
- * - https://cdn.jsdelivr.net: layouts/public.blade.php loads Alpine from it.
  * - https://fonts.bunny.net: web fonts (CSS + font files).
  * - img-src: own images, data:/blob: previews, ui-avatars.com (default
  *   profile pictures) and the image hosts from config/images.php (covers
@@ -63,7 +62,7 @@ class SecurityHeaders
     {
         $imageHosts = array_map(fn ($host) => "https://{$host}", config('images.remote.allowed_hosts', []));
 
-        $script = ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https://cdn.jsdelivr.net'];
+        $script = ["'self'", "'unsafe-inline'", "'unsafe-eval'"];
         $style = ["'self'", "'unsafe-inline'", 'https://fonts.bunny.net'];
         $connect = ["'self'"];
 
