@@ -1,0 +1,11 @@
+T8 - traces of this run's 40 failed logins for evidence1798117301@example.test
+Log files: laravel.log security-2026-12-24.log 
+Log lines written during the 40 failed logins: 40
+[2026-12-24 13:01:54] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 
+[2026-12-24 13:01:55] local.INFO: auth.lockout {"email":"evidence1798117301@example.test","actor_id":null,"ip":"127.0.0.1"} 

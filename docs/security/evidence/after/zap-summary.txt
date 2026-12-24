@@ -1,0 +1,18 @@
+OWASP ZAP 2.17.1 full scan, after the fixes
+Total of 91 URLs
+FAIL-NEW: 0  FAIL-INPROG: 0  WARN-NEW: 12  WARN-INPROG: 0  INFO: 0  IGNORE: 0  PASS: 131
+
+High    PHP Version with Known Vulnerabilities
+Medium  Content Security Policy (CSP) Header Not Set
+Medium  Missing Anti-clickjacking Header
+Medium  Sub Resource Integrity Attribute Missing
+Low     Big Redirect Detected (Potential Sensitive Information Leak)
+Low     Cookie No HttpOnly Flag
+Low     Cross-Domain JavaScript Source File Inclusion
+Low     Cross-Origin-Embedder-Policy Header Missing or Invalid
+Low     Cross-Origin-Opener-Policy Header Missing or Invalid
+Low     Cross-Origin-Resource-Policy Header Missing or Invalid
+Low     Permissions Policy Header Not Set
+Low     Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s)
+Low     Timestamp Disclosure - Unix
+Low     X-Content-Type-Options Header Missing
