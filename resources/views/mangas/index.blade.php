@@ -83,6 +83,18 @@
                 document.getElementById('searchQuery').value = '';
             }
 
+            // T12: data from the external manga API is untrusted. Escape it
+            // before putting it into innerHTML, so HTML in a title or synopsis
+            // is shown as text and never executed.
+            function escapeHtml(value) {
+                return String(value ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
             function searchManga() {
                 const query = document.getElementById('searchQuery').value.trim();
                 if (query.length < 2) {
@@ -106,14 +118,14 @@
                         resultsDiv.innerHTML = data.data.map(manga => `
                             <div class="border rounded-lg p-4 hover:bg-gray-50">
                                 <div class="flex gap-4">
-                                    <img src="${manga.images?.jpg?.small_image_url || manga.images?.jpg?.image_url || ''}" 
-                                         alt="${manga.title}" 
+                                    <img src="${escapeHtml(manga.images?.jpg?.small_image_url || manga.images?.jpg?.image_url || '')}" 
+                                         alt="${escapeHtml(manga.title)}" 
                                          class="w-16 h-24 object-cover rounded">
                                     <div class="flex-1">
-                                        <h4 class="font-semibold">${manga.title}</h4>
-                                        ${manga.title_english ? `<p class="text-sm text-gray-600">${manga.title_english}</p>` : ''}
-                                        <p class="text-xs text-gray-500 mt-1">${manga.synopsis ? manga.synopsis.substring(0, 100) + '...' : 'No description'}</p>
-                                        <button onclick="syncManga(${manga.mal_id})" 
+                                        <h4 class="font-semibold">${escapeHtml(manga.title)}</h4>
+                                        ${manga.title_english ? `<p class="text-sm text-gray-600">${escapeHtml(manga.title_english)}</p>` : ''}
+                                        <p class="text-xs text-gray-500 mt-1">${manga.synopsis ? escapeHtml(manga.synopsis.substring(0, 100)) + '...' : 'No description'}</p>
+                                        <button onclick="syncManga(${Number(manga.mal_id) || 0})" 
                                                 class="mt-2 px-3 py-1 bg-purple-600 text-white text-xs rounded hover:bg-purple-700">
                                             Sync to Database
                                         </button>

@@ -260,7 +260,7 @@
                             {{ $chapter->manga->title }}
                         </div>
                         <h3 class="text-base md:text-lg font-bold text-white mb-1 line-clamp-1 group-hover:text-purple-400 transition-colors duration-200">
-                            Chapter {{ $chapter->chapter_number }}{!! $chapter->title ? ': ' . $chapter->title : '' !!}
+                            Chapter {{ $chapter->chapter_number }}{{ $chapter->title ? ': ' . $chapter->title : '' }}
                         </h3>
                         <p class="text-xs text-slate-400">
                             {{ $chapter->created_at->diffForHumans() }}
