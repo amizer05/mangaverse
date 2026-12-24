@@ -37,8 +37,8 @@ class UserController extends Controller
             'birthday' => $validated['birthday'] ?? null,
             'about_me' => $validated['about_me'] ?? null,
             'is_admin' => $validated['is_admin'] ?? false,
-            'email_verified_at' => now(),
         ]);
+        $user->markEmailAsVerified(); // not mass assignable
 
         return new UserResource($user);
     }

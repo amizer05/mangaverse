@@ -44,7 +44,7 @@ class MangaController extends Controller
 
         $mangas = $query->withCount(['chapters' => function($q) {
             $q->published();
-        }])->paginate($request->get('per_page', 15));
+        }])->paginate(min(max($request->integer('per_page', 15), 1), 100));
 
         return MangaResource::collection($mangas);
     }
