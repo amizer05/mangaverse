@@ -51,8 +51,7 @@ class UserController extends Controller
             'birthday' => $request->birthday,
             'about_me' => $request->about_me,
             'is_admin' => $request->has('is_admin'),
-            'email_verified_at' => now(),
-        ]);
+        ])->markEmailAsVerified(); // not mass assignable
 
         return redirect()->route('admin.users.index')->with('success', 'User created successfully');
     }

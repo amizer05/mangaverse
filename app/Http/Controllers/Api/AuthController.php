@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -35,6 +36,8 @@ class AuthController extends Controller
             'birthday' => $request->birthday,
             'about_me' => $request->about_me,
         ]);
+
+        event(new Registered($user)); // sends the verification email
 
         $token = $user->createToken('api-token')->plainTextToken;
 
