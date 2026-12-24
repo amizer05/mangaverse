@@ -17,7 +17,7 @@ MangaVerse is een full-featured manga reading platform met:
 
 ### Vereisten
 
-- PHP >= 8.2
+- PHP >= 8.4
 - Composer
 - Node.js & NPM
 - MySQL/PostgreSQL/SQLite database
