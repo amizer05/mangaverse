@@ -146,19 +146,13 @@ class NewsImageService
     private function downloadNewsImageFromUrl(string $url, News $news): ?string
     {
         try {
-            $imageContent = @file_get_contents($url);
-            
-            if ($imageContent === false) {
-                return null;
-            }
-
-            $extension = pathinfo(parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION) ?: 'jpg';
-            $filename = 'news-' . Str::slug($news->title) . '-' . $news->id . '.' . $extension;
-            $path = 'news-images/' . $filename;
-
-            Storage::disk('public')->put($path, $imageContent);
-
-            return $path;
+            // The URL comes from the external Jikan API: download it through
+            // the single safe downloader (T2/T3).
+            return app(SafeImageDownloader::class)->storePublic(
+                $url,
+                'news-images',
+                'news-' . Str::slug($news->title) . '-' . $news->id
+            );
         } catch (\Exception $e) {
             \Log::error('Error downloading news image: ' . $e->getMessage());
             return null;

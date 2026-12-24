@@ -16,7 +16,7 @@ class ChapterController extends Controller
     public function index(Manga $manga)
     {
         $chapters = $manga->chapters()
-            ->where('is_published', true)
+            ->published()
             ->orderBy('chapter_number')
             ->get();
 
@@ -28,7 +28,8 @@ class ChapterController extends Controller
      */
     public function show(Manga $manga, Chapter $chapter)
     {
-        if ($chapter->manga_id !== $manga->id) {
+        // T11: drafts and scheduled chapters are not public
+        if ($chapter->manga_id !== $manga->id || ! $chapter->isPublished()) {
             return response()->json(['message' => 'Chapter not found for this manga'], 404);
         }
 

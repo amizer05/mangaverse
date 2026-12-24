@@ -10,11 +10,11 @@
                 </p>
             </div>
             <div class="flex gap-2">
-                <a href="{{ route('admin.mangas.chapters.edit', [$manga, $chapter]) }}"
+                <a href="{{ route('admin.chapters.edit', $chapter) }}"
                    class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700">
                     Edit
                 </a>
-                <form action="{{ route('admin.mangas.chapters.destroy', [$manga, $chapter]) }}" method="POST" class="inline">
+                <form action="{{ route('admin.chapters.destroy', $chapter) }}" method="POST" class="inline">
                     @csrf
                     @method('DELETE')
                     <button type="submit" 

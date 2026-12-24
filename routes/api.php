@@ -76,9 +76,6 @@ Route::prefix('v1')->group(function () {
         // FAQ Requests
         Route::post('/faq/requests', [\App\Http\Controllers\FaqRequestController::class, 'store']);
         
-        // Sync Manga from External API (Admin only)
-        Route::post('/manga-api/sync', [\App\Http\Controllers\Api\MangaApiController::class, 'sync']);
-        
         // Logout
         Route::post('/logout', [AuthController::class, 'logout']);
     });
@@ -88,6 +85,9 @@ Route::prefix('v1')->group(function () {
         // Manga Management
         Route::apiResource('mangas', \App\Http\Controllers\Api\Admin\MangaController::class);
         
+        // Sync Manga from External API (admin only, T10)
+        Route::post('manga-api/sync', [\App\Http\Controllers\Api\MangaApiController::class, 'sync']);
+
         // News Management
         Route::apiResource('news', \App\Http\Controllers\Api\Admin\NewsController::class);
         

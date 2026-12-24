@@ -43,7 +43,7 @@ class MangaController extends Controller
         }
 
         $mangas = $query->withCount(['chapters' => function($q) {
-            $q->where('is_published', true);
+            $q->published();
         }])->paginate($request->get('per_page', 15));
 
         return MangaResource::collection($mangas);
@@ -55,7 +55,7 @@ class MangaController extends Controller
     public function show(Manga $manga)
     {
         $manga->load(['chapters' => function($q) {
-            $q->where('is_published', true)->orderBy('chapter_number');
+            $q->published()->orderBy('chapter_number');
         }]);
 
         return new MangaResource($manga);

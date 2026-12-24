@@ -29,6 +29,10 @@
 
             <!-- Page Content -->
             <main>
+                {{-- Views use either <x-app-layout> (content in $slot) or @extends (content in @section) --}}
+                @isset($slot)
+                    {{ $slot }}
+                @endisset
                 @yield('content')
             </main>
         </div>

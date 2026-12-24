@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnsafeImageException;
 use App\Models\Chapter;
 use App\Models\ChapterPage;
 use App\Models\Manga;
+use App\Services\SafeImageDownloader;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -36,7 +38,7 @@ class ChapterController extends Controller
     /**
      * Store a newly created chapter.
      */
-    public function store(Request $request, Manga $manga): RedirectResponse
+    public function store(Request $request, Manga $manga, SafeImageDownloader $images): RedirectResponse
     {
         $request->validate([
             'chapter_number' => ['required', 'integer', 'min:1'],
@@ -47,7 +49,7 @@ class ChapterController extends Controller
             'pages' => ['required_without:page_urls', 'array', 'min:1'],
             'pages.*' => ['required_without:page_urls', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'], // Max 10MB per image
             'page_urls' => ['required_without:pages', 'array', 'min:1'],
-            'page_urls.*' => ['required_without:pages', 'url', 'max:500'],
+            'page_urls.*' => ['required_without:pages', 'url:https', 'max:500'],
         ]);
 
         // Check for duplicate chapter number and language
@@ -65,10 +67,12 @@ class ChapterController extends Controller
             'chapter_number' => $request->chapter_number,
             'title' => $request->title,
             'language' => $request->language,
-            'page_count' => count($request->pages),
+            'page_count' => 0, // set below from the pages that were really stored
             'is_published' => $request->has('is_published'),
             'published_at' => $request->published_at ?? ($request->has('is_published') ? now() : null),
         ]);
+
+        $rejected = [];
 
         // Upload and store pages
         if ($request->has('pages') && is_array($request->pages)) {
@@ -84,56 +88,49 @@ class ChapterController extends Controller
                 ]);
             }
         } elseif ($request->has('page_urls') && is_array($request->page_urls)) {
-            // Handle URL downloads
-            foreach ($request->page_urls as $index => $url) {
-                if (empty($url)) continue;
-                
+            // Download through the single safe downloader (T2/T3): HTTPS,
+            // allow-listed host, no internal addresses, real images only.
+            foreach (array_values(array_filter($request->page_urls)) as $index => $url) {
                 $pageNumber = $index + 1;
-                // Download image from URL
-                $imageContent = @file_get_contents($url);
-                
-                if ($imageContent === false) {
-                    continue; // Skip if fails
-                }
-                
-                // Get extension from URL - simple way
-                $extension = 'jpg';
-                $urlPath = parse_url($url, PHP_URL_PATH);
-                if ($urlPath) {
-                    $ext = pathinfo($urlPath, PATHINFO_EXTENSION);
-                    if (in_array(strtolower($ext), ['jpg', 'jpeg', 'png', 'webp'])) {
-                        $extension = strtolower($ext);
-                    }
-                }
-                
-                $filename = "page_{$pageNumber}." . $extension;
-                $path = "chapters/{$manga->slug}/{$chapter->id}/{$filename}";
-                
+
                 try {
-                    Storage::disk('public')->put($path, $imageContent);
-                    
-                    ChapterPage::create([
+                    $path = $images->storePublic($url, "chapters/{$manga->slug}/{$chapter->id}", "page_{$pageNumber}");
+                } catch (UnsafeImageException $e) {
+                    $rejected[] = $pageNumber;
+                    \Log::warning('Chapter page URL refused', [
                         'chapter_id' => $chapter->id,
-                        'page_number' => $pageNumber,
-                        'image_path' => $path,
+                        'page' => $pageNumber,
+                        'reason' => $e->getMessage(),
                     ]);
-                } catch (\Exception $e) {
-                    // Log error but continue with other URLs
-                    \Log::warning("Failed to save chapter page from URL: {$url}", ['error' => $e->getMessage()]);
                     continue;
                 }
+
+                ChapterPage::create([
+                    'chapter_id' => $chapter->id,
+                    'page_number' => $pageNumber,
+                    'image_path' => $path,
+                ]);
             }
         }
 
-        return redirect()->route('admin.mangas.chapters.index', $manga)
+        $chapter->update(['page_count' => $chapter->pages()->count()]);
+
+        $redirect = redirect()->route('admin.mangas.chapters.index', $manga)
             ->with('success', 'Chapter created successfully!');
+
+        if ($rejected !== []) {
+            $redirect->with('error', 'Some page URLs were refused (pages '.implode(', ', $rejected).'): only HTTPS images from allowed hosts are accepted.');
+        }
+
+        return $redirect;
     }
 
     /**
      * Display the specified chapter.
      */
-    public function show(Manga $manga, Chapter $chapter): View
+    public function show(Chapter $chapter): View
     {
+        $manga = $chapter->manga; // shallow route: /admin/chapters/{chapter}
         $chapter->load('pages');
         return view('admin.chapters.show', compact('manga', 'chapter'));
     }
@@ -141,8 +138,9 @@ class ChapterController extends Controller
     /**
      * Show the form for editing the specified chapter.
      */
-    public function edit(Manga $manga, Chapter $chapter): View
+    public function edit(Chapter $chapter): View
     {
+        $manga = $chapter->manga;
         $chapter->load('pages');
         return view('admin.chapters.edit', compact('manga', 'chapter'));
     }
@@ -150,8 +148,10 @@ class ChapterController extends Controller
     /**
      * Update the specified chapter.
      */
-    public function update(Request $request, Manga $manga, Chapter $chapter): RedirectResponse
+    public function update(Request $request, Chapter $chapter): RedirectResponse
     {
+        $manga = $chapter->manga;
+
         $request->validate([
             'chapter_number' => ['required', 'integer', 'min:1'],
             'title' => ['nullable', 'string', 'max:255'],
@@ -205,8 +205,10 @@ class ChapterController extends Controller
     /**
      * Remove the specified chapter.
      */
-    public function destroy(Manga $manga, Chapter $chapter): RedirectResponse
+    public function destroy(Chapter $chapter): RedirectResponse
     {
+        $manga = $chapter->manga;
+
         // Delete all page images
         foreach ($chapter->pages as $page) {
             if (Storage::disk('public')->exists($page->image_path)) {
@@ -223,7 +225,7 @@ class ChapterController extends Controller
     /**
      * Delete a specific page from a chapter.
      */
-    public function deletePage(Manga $manga, Chapter $chapter, ChapterPage $page): RedirectResponse
+    public function deletePage(Chapter $chapter, ChapterPage $page): RedirectResponse
     {
         if ($page->chapter_id !== $chapter->id) {
             abort(404);

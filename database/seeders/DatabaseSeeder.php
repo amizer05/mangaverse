@@ -11,7 +11,6 @@ use App\Models\News;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
@@ -23,15 +22,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create default admin user
-        User::create([
-            'name' => 'Admin User',
-            'username' => 'admin',
-            'email' => 'admin@ehb.be',
-            'password' => Hash::make('Password!321'),
-            'is_admin' => true,
-            'email_verified_at' => now(),
-        ]);
+        // Create the admin user from ADMIN_EMAIL / ADMIN_PASSWORD in .env (no default password)
+        $this->call(AdminUserSeeder::class);
 
         // Create some regular users
         User::factory(5)->create([
@@ -337,7 +329,6 @@ We hope these improvements make your manga reading experience even more enjoyabl
         }
 
         $this->command->info('Database seeded successfully!');
-        $this->command->info('Admin user created: admin@ehb.be / Password!321');
         $this->command->info('Chapters created for popular manga series!');
     }
 }

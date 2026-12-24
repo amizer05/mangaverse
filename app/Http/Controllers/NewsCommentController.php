@@ -13,6 +13,8 @@ class NewsCommentController extends Controller
      */
     public function store(Request $request, News $news)
     {
+        abort_unless($news->isPublished(), 404); // T11
+
         $request->validate([
             'content' => ['required', 'string', 'max:1000'],
         ]);

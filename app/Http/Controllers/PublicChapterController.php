@@ -16,7 +16,7 @@ class PublicChapterController extends Controller
     {
         $chapter = Chapter::where('id', $chapter)
             ->where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->firstOrFail();
 
         // Load pages
@@ -24,13 +24,13 @@ class PublicChapterController extends Controller
         
         // Get next and previous chapters
         $nextChapter = Chapter::where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->where('chapter_number', '>', $chapter->chapter_number)
             ->orderBy('chapter_number', 'asc')
             ->first();
 
         $previousChapter = Chapter::where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->where('chapter_number', '<', $chapter->chapter_number)
             ->orderBy('chapter_number', 'desc')
             ->first();
@@ -48,7 +48,7 @@ class PublicChapterController extends Controller
     {
         $chapter = Chapter::where('id', $chapter)
             ->where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->firstOrFail();
 
         $page = $chapter->pages()->where('page_number', $pageNumber)->firstOrFail();
@@ -64,13 +64,13 @@ class PublicChapterController extends Controller
 
         // Get next and previous chapters
         $nextChapter = Chapter::where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->where('chapter_number', '>', $chapter->chapter_number)
             ->orderBy('chapter_number', 'asc')
             ->first();
 
         $previousChapter = Chapter::where('manga_id', $manga->id)
-            ->where('is_published', true)
+            ->published()
             ->where('chapter_number', '<', $chapter->chapter_number)
             ->orderBy('chapter_number', 'desc')
             ->first();

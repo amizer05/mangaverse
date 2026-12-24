@@ -48,6 +48,15 @@ Kopieer het `.env.example` bestand naar `.env`:
 cp .env.example .env
 ```
 
+`.env.example` bevat veilige waarden voor productie (`APP_ENV=production`, `APP_DEBUG=false`). Voor **lokale ontwikkeling** zet je in je eigen `.env`:
+
+```env
+APP_ENV=local
+APP_DEBUG=true
+```
+
+Zet `APP_DEBUG` nooit op `true` op een server die bereikbaar is vanaf het internet. Vul ook `ADMIN_EMAIL` en `ADMIN_PASSWORD` (minstens 12 tekens) in vóór het seeden (`php artisan migrate:fresh --seed`); zonder die waarden stopt de seeder met een foutmelding.
+
 Pas de database configuratie aan in `.env`:
 
 ```env

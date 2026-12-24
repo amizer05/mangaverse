@@ -24,6 +24,12 @@
                 </div>
             @endif
 
+            @if (session('error'))
+                <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     @if($chapters->count() > 0)
@@ -73,9 +79,9 @@
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <a href="{{ route('admin.mangas.chapters.show', [$manga, $chapter]) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">View</a>
-                                        <a href="{{ route('admin.mangas.chapters.edit', [$manga, $chapter]) }}" class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
-                                        <form action="{{ route('admin.mangas.chapters.destroy', [$manga, $chapter]) }}" method="POST" class="inline">
+                                        <a href="{{ route('admin.chapters.show', $chapter) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">View</a>
+                                        <a href="{{ route('admin.chapters.edit', $chapter) }}" class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
+                                        <form action="{{ route('admin.chapters.destroy', $chapter) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-red-600 hover:text-red-900" onclick="return confirm('Are you sure you want to delete this chapter? All pages will be deleted.')">

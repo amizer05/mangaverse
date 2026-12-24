@@ -112,7 +112,7 @@ class FavoriteController extends Controller
         
         $favoriteMangas = $user->favorites()
             ->with(['chapters' => function($q) {
-                $q->where('is_published', true);
+                $q->published();
             }])
             ->orderBy('favorites.created_at', 'desc')
             ->paginate(12);
