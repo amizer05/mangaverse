@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\SecurityLog;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -59,6 +60,30 @@ class User extends Authenticatable
             'preferences' => 'array',
             'notifications' => 'array',
         ];
+    }
+
+    /**
+     * Every way of changing a user passes here: website, API and admin panel.
+     */
+    protected static function booted(): void
+    {
+        static::created(function (User $user) {
+            if ($user->is_admin) {
+                SecurityLog::write('user.admin_created', ['user_id' => $user->id]);
+            }
+        });
+
+        static::updated(function (User $user) {
+            if ($user->wasChanged('password')) {
+                SecurityLog::write('user.password_changed', ['user_id' => $user->id]);
+            }
+
+            if ($user->wasChanged('is_admin')) {
+                SecurityLog::write('user.role_changed', ['user_id' => $user->id, 'is_admin' => $user->is_admin]);
+            }
+        });
+
+        static::deleted(fn (User $user) => SecurityLog::write('user.deleted', ['user_id' => $user->id]));
     }
 
     /**
