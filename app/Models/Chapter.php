@@ -61,6 +61,21 @@ class Chapter extends Model
     }
 
     /**
+     * Only chapters that are visible to the public (T11): marked as
+     * published AND without a publication date in the future.
+     */
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true)
+            ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->is_published && ($this->published_at === null || $this->published_at->lte(now()));
+    }
+
+    /**
      * Increment views.
      */
     public function incrementViews(): void

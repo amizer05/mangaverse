@@ -30,10 +30,10 @@ Route::get('/', function () {
     // Featured manga (mix of popular and latest)
     $featuredMangas = (clone $mangaQuery)
         ->with(['chapters' => function($q) {
-            $q->where('is_published', true);
+            $q->published();
         }])
         ->whereHas('chapters', function($q) {
-            $q->where('is_published', true);
+            $q->published();
         })
         ->get()
         ->sortByDesc(function($manga) {
@@ -49,10 +49,10 @@ Route::get('/', function () {
     // Popular manga (by chapter count)
     $popularMangas = (clone $mangaQuery)
         ->with(['chapters' => function($q) {
-            $q->where('is_published', true);
+            $q->published();
         }])
         ->whereHas('chapters', function($q) {
-            $q->where('is_published', true);
+            $q->published();
         })
         ->get()
         ->sortByDesc(function($manga) {
@@ -65,7 +65,7 @@ Route::get('/', function () {
 
     // Recent chapter updates
     $recentChapters = \App\Models\Chapter::with('manga')
-        ->where('is_published', true)
+        ->published()
         ->latest('created_at')
         ->take(6)
         ->get();
@@ -91,7 +91,7 @@ Route::get('/', function () {
             ->get(),
         'totalMangas' => Manga::count(),
         'totalUsers' => User::count(),
-        'totalChapters' => \App\Models\Chapter::where('is_published', true)->count(),
+        'totalChapters' => \App\Models\Chapter::published()->count(),
     ]);
 })->name('home');
 

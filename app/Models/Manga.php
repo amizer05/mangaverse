@@ -40,7 +40,7 @@ class Manga extends Model
      */
     public function publishedChapters()
     {
-        return $this->chapters()->where('is_published', true);
+        return $this->chapters()->published();
     }
 
     /**

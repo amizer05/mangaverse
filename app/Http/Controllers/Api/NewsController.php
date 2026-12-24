@@ -15,8 +15,7 @@ class NewsController extends Controller
      */
     public function index(Request $request)
     {
-        $query = News::whereNotNull('published_at')
-            ->where('published_at', '<=', now());
+        $query = News::published();
 
         $news = $query->withCount('comments')
             ->latest('published_at')
@@ -30,6 +29,9 @@ class NewsController extends Controller
      */
     public function show(News $news)
     {
+        // T11: drafts and scheduled news are not public (admins use /api/v1/admin/news)
+        abort_unless($news->isPublished(), 404);
+
         $news->load(['comments.user']);
 
         return new NewsResource($news);
@@ -40,6 +42,8 @@ class NewsController extends Controller
      */
     public function storeComment(Request $request, News $news)
     {
+        abort_unless($news->isPublished(), 404); // T11
+
         $request->validate([
             'content' => ['required', 'string', 'max:1000'],
         ]);

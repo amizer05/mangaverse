@@ -172,8 +172,7 @@ class NewsController extends Controller
      */
     public function indexPublic()
     {
-        $news = News::whereNotNull('published_at')
-            ->where('published_at', '<=', now())
+        $news = News::published()
             ->latest('published_at')
             ->paginate(12);
 
@@ -185,9 +184,11 @@ class NewsController extends Controller
      */
     public function showPublic(News $news)
     {
+        // T11: drafts and scheduled news are not public (admins use /admin/news)
+        abort_unless($news->isPublished(), 404);
+
         $relatedNews = News::where('id', '!=', $news->id)
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now())
+            ->published()
             ->latest('published_at')
             ->take(3)
             ->get();
